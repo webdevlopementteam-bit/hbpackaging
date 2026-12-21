@@ -1,3 +1,4 @@
+import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -40,6 +41,17 @@ export default function RootLayout({ children }) {
         <PopupForm />
         <JsonLd data={organizationSchema()} />
         <JsonLd data={websiteSchema()} />
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-W36KKCFM"
+          strategy="afterInteractive"
+        />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
       </body>
     </html>
   );
