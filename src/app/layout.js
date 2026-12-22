@@ -8,6 +8,9 @@ import { JsonLd } from "@/components/Sections";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 
+const GA_ID = "G-Q3N1DGH855"; // Google Analytics 4
+const GTM_ID = "GTM-W36KKCFM"; // Google Tag Manager
+
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -41,15 +44,24 @@ export default function RootLayout({ children }) {
         <PopupForm />
         <JsonLd data={organizationSchema()} />
         <JsonLd data={websiteSchema()} />
-        <Script
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-W36KKCFM"
-          strategy="afterInteractive"
-        />
-        <Script id="gtag-init" strategy="afterInteractive">
+        {/* Google Analytics 4 */}
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+        <Script id="ga4-init" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
+            gtag('config', '${GA_ID}');
+          `}
+        </Script>
+
+        {/* Google Tag Manager (official snippet: sends the gtm.js start event, then loads the container) */}
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+            var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+            j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','${GTM_ID}');
           `}
         </Script>
       </body>
